@@ -1,0 +1,40 @@
+
+package com.turkcraft.nexornpc;
+
+import org.bukkit.ChatColor;
+import org.bukkit.command.Command;
+import org.bukkit.command.CommandSender;
+import org.bukkit.plugin.java.JavaPlugin;
+
+public class NexorNPC extends JavaPlugin {
+
+    private static final String PREFIX = "§8[§bNEXOR§8] §7";
+
+    @Override
+    public void onEnable() {
+        getLogger().info("NEXOR-NPC baslatildi!");
+
+        getCommand("nexor").setExecutor(this);
+    }
+
+    @Override
+    public boolean onCommand(CommandSender sender, Command command,
+                             String label, String[] args) {
+
+        if (args.length == 0 || args[0].equalsIgnoreCase("help")) {
+            sender.sendMessage("§b§lNEXOR-NPC §7Komutlar:");
+            sender.sendMessage("§e/nexor create <isim>");
+            sender.sendMessage("§e/nexor delete <id>");
+            sender.sendMessage("§e/nexor list");
+            sender.sendMessage("§e/nexor teleport <id>");
+            sender.sendMessage("§e/nexor move <id>");
+            sender.sendMessage("§e/nexor skin <id> <oyuncu>");
+            sender.sendMessage("§e/nexor hologram add <id> <yazi>");
+            sender.sendMessage("§e/nexor reload");
+            return true;
+        }
+
+        sender.sendMessage(PREFIX + "Bu komut yakinda eklenecek!");
+        return true;
+    }
+}
