@@ -1,0 +1,18 @@
+
+name: NEXOR-NPC
+version: 1.0.0
+main: com.turkcraft.nexornpc.NexorNPC
+api-version: '1.21.11'
+author: Void
+description: Advanced NPC plugin for TurkCraft
+
+commands:
+  nexor:
+    description: NEXOR-NPC ana komutu
+    usage: /nexor help
+    aliases: [nexornpc]
+
+permissions:
+  nexor.admin:
+    description: NEXOR-NPC yönetim izni
+    default: op
